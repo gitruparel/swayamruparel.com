@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { X, ArrowUpRight, Layers } from "lucide-react";
 
 interface TechLogo {
@@ -252,9 +252,27 @@ const STACK_CATEGORIES: StackCategory[] = [
 
 export default function TechStackRibbon() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isRendered, setIsRendered] = useState(false);
   const [playMobileCursor, setPlayMobileCursor] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const hasTriggeredTapRef = useRef(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openSheet = useCallback(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setIsRendered(true);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setIsOpen(true));
+    });
+  }, []);
+
+  const closeSheet = useCallback(() => {
+    setIsOpen(false);
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setIsRendered(false);
+    }, 500);
+  }, []);
 
   // Detect when ribbon is scrolled into view: trigger the mobile circle cursor glide + tap animation once
   useEffect(() => {
@@ -289,7 +307,7 @@ export default function TechStackRibbon() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+        closeSheet();
       }
     };
 
@@ -304,7 +322,7 @@ export default function TechStackRibbon() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, closeSheet]);
 
   return (
     <>
@@ -312,7 +330,7 @@ export default function TechStackRibbon() {
         ref={sectionRef}
         data-theme="light"
         aria-label="Technical Stack Ribbon"
-        onClick={() => setIsOpen(true)}
+        onClick={openSheet}
         className="group relative w-full bg-[#f5f5f7] border-y border-black/[0.08] py-7 sm:py-8 overflow-hidden cursor-pointer select-none"
       >
         {/* Left & Right Subtle Edge Fade Masks */}
@@ -415,90 +433,96 @@ export default function TechStackRibbon() {
         )}
       </section>
 
-      {/* Blurred Backdrop Overlay (covers everything behind the sheet, below navbar z-50) */}
-      <div
-        data-nav-ignore="true"
-        onClick={() => setIsOpen(false)}
-        aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-black/45 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      />
+      {/* Blurred Backdrop & Slide-Up Sheet (mounted only while open/closing so iOS 26 Safari never samples dark edge overlays) */}
+      {isRendered && (
+        <>
+          <div
+            data-nav-ignore="true"
+            onClick={closeSheet}
+            aria-hidden="true"
+            className={`fixed inset-0 z-40 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
+          >
+            <div className="pointer-events-none absolute inset-0 bg-black/45 backdrop-blur-xl" />
+          </div>
 
-      {/* Slide-Up Pop-Up Sheet (10px below 56px top bar -> top-[66px]) */}
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Full Technical Stack"
-        className={`fixed inset-x-0 bottom-0 top-[66px] z-40 mx-auto max-w-5xl px-0 sm:px-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isOpen ? "translate-y-0 pointer-events-auto" : "translate-y-full pointer-events-none"
-        }`}
-      >
-        <div className="h-full w-full rounded-t-[28px] bg-white text-[#1d1d1f] shadow-[0_-20px_60px_rgba(0,0,0,0.35)] border border-black/[0.08] flex flex-col overflow-hidden">
-          {/* Sheet Header */}
-          <div className="shrink-0 px-6 sm:px-10 pt-4 pb-5 border-b border-black/[0.08] bg-white/90 backdrop-blur-md">
-            {/* Subtle Apple-style drag indicator */}
-            <div className="w-10 h-1 rounded-full bg-black/15 mx-auto mb-4" />
+          {/* Slide-Up Pop-Up Sheet (10px below 56px top bar -> top-[66px]) */}
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full Technical Stack"
+            className={`fixed inset-x-0 bottom-0 top-[66px] z-40 mx-auto max-w-5xl px-0 sm:px-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isOpen ? "translate-y-0 pointer-events-auto" : "translate-y-full pointer-events-none"
+            }`}
+          >
+            <div className="h-full w-full rounded-t-[28px] bg-white text-[#1d1d1f] shadow-[0_-20px_60px_rgba(0,0,0,0.35)] border border-black/[0.08] flex flex-col overflow-hidden">
+              {/* Sheet Header */}
+              <div className="shrink-0 px-6 sm:px-10 pt-4 pb-5 border-b border-black/[0.08] bg-white/90 backdrop-blur-md">
+                {/* Subtle Apple-style drag indicator */}
+                <div className="w-10 h-1 rounded-full bg-black/15 mx-auto mb-4" />
 
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1d1d1f]">
-                  Full Technical Stack
-                </h2>
-                <p className="text-sm text-[#6e6e73] mt-1">
-                  Languages, frameworks, ML internals, and bare-metal infrastructure I build with.
-                </p>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1d1d1f]">
+                      Full Technical Stack
+                    </h2>
+                    <p className="text-sm text-[#6e6e73] mt-1">
+                      Languages, frameworks, ML internals, and bare-metal infrastructure I build with.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={closeSheet}
+                    aria-label="Close tech stack modal"
+                    className="shrink-0 w-9 h-9 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close tech stack modal"
-                className="shrink-0 w-9 h-9 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+              {/* Scrollable Categorized Stack Grid */}
+              <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pt-7 sm:pt-8 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                  {STACK_CATEGORIES.map((category) => (
+                    <div
+                      key={category.title}
+                      className="rounded-2xl bg-[#f5f5f7] border border-black/[0.05] p-5 sm:p-6"
+                    >
+                      <h3 className="text-base sm:text-lg font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                        {category.title}
+                      </h3>
+                      <p className="text-xs text-[#6e6e73] mt-0.5 mb-4">
+                        {category.subtitle}
+                      </p>
 
-          {/* Scrollable Categorized Stack Grid */}
-          <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pt-7 sm:pt-8 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {STACK_CATEGORIES.map((category) => (
-                <div
-                  key={category.title}
-                  className="rounded-2xl bg-[#f5f5f7] border border-black/[0.05] p-5 sm:p-6"
-                >
-                  <h3 className="text-base sm:text-lg font-semibold tracking-[-0.015em] text-[#1d1d1f]">
-                    {category.title}
-                  </h3>
-                  <p className="text-xs text-[#6e6e73] mt-0.5 mb-4">
-                    {category.subtitle}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {category.items.map((item) => (
-                      <div
-                        key={item.name}
-                        className="inline-flex flex-col px-3 py-1.5 rounded-xl bg-white border border-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-                      >
-                        <span className="text-[13px] font-medium text-[#1d1d1f] leading-snug">
-                          {item.name}
-                        </span>
-                        {item.detail && (
-                          <span className="text-[11px] text-[#6e6e73] leading-tight mt-0.5">
-                            {item.detail}
-                          </span>
-                        )}
+                      <div className="flex flex-wrap gap-2">
+                        {category.items.map((item) => (
+                          <div
+                            key={item.name}
+                            className="inline-flex flex-col px-3 py-1.5 rounded-xl bg-white border border-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                          >
+                            <span className="text-[13px] font-medium text-[#1d1d1f] leading-snug">
+                              {item.name}
+                            </span>
+                            {item.detail && (
+                              <span className="text-[11px] text-[#6e6e73] leading-tight mt-0.5">
+                                {item.detail}
+                              </span>
+                            )}
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </>
   );
 }

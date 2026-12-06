@@ -43,11 +43,12 @@
   - `OtherProjectsCarousel.tsx` renders 6 Liquid Glass `rounded-[28px]` pills (`NeuroFramework-AI`, `NetSentinel`, `Chronicle`, `FairShare`, `MedSync`, `F1 Strategy Simulator`) using `/images/projects/*` thumbnails, bottom action pills (`Live Preview` / `GitHub`), and `.carousel-track-padding` edge-bleed gutter math.
   - `DataCentreBackground.tsx` aligns blinking rack LEDs directly to `/images/datacentre-bg.jpg` with top cover behind the navbar so the bar switches dark over `PrivateCloudShowcase`.
 
-- **Safari / WebKit Compatibility Rules (iPhone, iPad, MacBook)**:
-  - Use `lvh` (`h-[calc(100lvh-56px)]`, `h-lvh`) for full-bleed showcase sections (with mobile `pb-12`/`pb-16 lg:pb-0` content offset) so sections fill all the way behind iPhone Safari's translucent bottom address bar without exposing the next band, and `min-h-dvh` for page shells.
+- **Safari / WebKit & iOS 26 Liquid Glass Rules (iPhone, iPad, MacBook)**:
+  - Use `h-lvh min-h-[640px]` across all full-bleed showcase sections (`Hero`, `TestReadyShowcase`, `PrivateCloudShowcase`) with `pt-14 pb-12`/`pb-16 lg:pb-0` content spacing so every showcase fills the entire display behind both the fixed top navbar and iPhone Safari's translucent bottom address bar; use `min-h-dvh` on sub-page shells.
   - Keep `body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }` (`globals.css`) instead of `overflow-x: hidden`, and use `overscroll-behavior-x: contain` on `.carousel-track-padding` so horizontal swiping does not trigger Safari back/forward navigation.
   - Set `viewportFit: "cover"` (`layout.tsx`) and `env(safe-area-inset-bottom)` padding on the mobile menu drawer, stack sheet modal, and footer.
-  - Guard `Navbar` `detectBackgroundTheme` with `if (window.scrollY < 0) return;` so top rubber-band overscroll bounce on `/about` or `/now` never flashes dark over the `bg-black` body.
+  - `Navbar` decouples its `backdrop-blur-md` glass layer onto an inner child `<div className="... -z-10" />` (never directly on `position: fixed` `<header>`), skips updates when `window.scrollY < 0`, syncs `document.documentElement.style.backgroundColor` to top background, and dynamically syncs `document.body.style.backgroundColor` to the bottom viewport edge (`innerHeight - 6`) so iOS 26 Safari's Liquid Glass pill never paints a smoky dark gradient over light sections.
+  - Fixed overlays touching screen edges (`Navbar` mobile drawer, `TechStackRibbon` modal backdrop/sheet) MUST unmount from DOM (`isRendered` / `isDrawerRendered`) after their close transitions rather than lingering with `opacity: 0`, preventing Safari 26 edge-sampling glitches.
   - Keep shared SVG `<defs>` elements at `width={1} height={1}` offscreen (never `w-0 h-0`), prefer CSS `drop-shadow` over `<feDropShadow>` SVG filters on parallax layers, cap HiDPI canvas `devicePixelRatio` at `2` (ignoring URL-bar resize height jitter), and keep `transform-gpu isolate` on rounded `overflow-hidden` glass cards.
 
 ---

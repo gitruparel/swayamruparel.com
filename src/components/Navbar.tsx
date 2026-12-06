@@ -40,8 +40,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDrawerRendered, setIsDrawerRendered] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
+  const drawerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const animTopOpenRef = useRef<SVGAnimateElement | null>(null);
   const animTopCloseRef = useRef<SVGAnimateElement | null>(null);
   const animBottomOpenRef = useRef<SVGAnimateElement | null>(null);
@@ -51,8 +53,12 @@ export default function Navbar() {
   useEffect(() => {
     let rafId = 0;
 
-    const sampleThemeAtPoint = (x: number, y: number): "dark" | "light" | null => {
-      const elements = document.elementsFromPoint(x, y);
+    const sampleSurfaceAtPoint = (
+      x: number,
+      y: number
+    ): { theme: "dark" | "light"; cssBg: string } | null => {
+      const clampedY = Math.max(0, Math.min(window.innerHeight - 1, y));
+      const elements = document.elementsFromPoint(x, clampedY);
       const headerEl = headerRef.current;
 
       for (const el of elements) {
@@ -64,7 +70,7 @@ export default function Navbar() {
         if (el.tagName === "CANVAS" || el.closest("[data-nav-ignore='true']")) {
           continue;
         }
-        // Defer html/body to fallback pass
+        // Defer html/body
         if (el.tagName === "HTML" || el.tagName === "BODY") {
           continue;
         }
@@ -77,20 +83,20 @@ export default function Navbar() {
         // 1. Inspect actual rendered background color first (works on any section automatically)
         const parsed = parseRgbaLuminance(style.backgroundColor);
         if (parsed && parsed.alpha > 0.12) {
-          return parsed.luminance > 0.5 ? "light" : "dark";
+          return {
+            theme: parsed.luminance > 0.5 ? "light" : "dark",
+            cssBg: style.backgroundColor,
+          };
         }
 
         // 2. Fall back to explicit data-theme on the element itself if background is transparent/gradient
         const explicitTheme = el.getAttribute("data-theme");
         if (explicitTheme === "light" || explicitTheme === "dark") {
-          return explicitTheme;
+          return {
+            theme: explicitTheme,
+            cssBg: explicitTheme === "light" ? "#ffffff" : "#000000",
+          };
         }
-      }
-
-      // Fallback to body background color
-      const bodyParsed = parseRgbaLuminance(window.getComputedStyle(document.body).backgroundColor);
-      if (bodyParsed && bodyParsed.alpha > 0.12) {
-        return bodyParsed.luminance > 0.5 ? "light" : "dark";
       }
 
       return null;
@@ -98,20 +104,32 @@ export default function Navbar() {
 
     const detectBackgroundTheme = () => {
       rafId = 0;
-      // Preserve top theme during macOS/iOS Safari top rubber-band overscroll bounce
+      // Preserve top/bottom theme during macOS/iOS Safari top rubber-band overscroll bounce
       if (window.scrollY < 0) return;
-      const headerHeight = headerRef.current?.getBoundingClientRect().height || 56;
-      const sampleY = Math.round(headerHeight * 0.62); // Sample behind center-lower part of navbar
 
-      const centerSample = sampleThemeAtPoint(window.innerWidth * 0.5, sampleY);
-      if (centerSample) {
-        setTheme((prev) => (prev === centerSample ? prev : centerSample));
-        return;
+      const headerHeight = headerRef.current?.getBoundingClientRect().height || 56;
+      const sampleY = Math.round(headerHeight * 0.62);
+
+      const topSurface =
+        sampleSurfaceAtPoint(window.innerWidth * 0.5, sampleY) ||
+        sampleSurfaceAtPoint(window.innerWidth * 0.25, sampleY);
+
+      if (topSurface) {
+        setTheme((prev) => (prev === topSurface.theme ? prev : topSurface.theme));
+        document.documentElement.style.backgroundColor = topSurface.cssBg;
       }
 
-      const leftSample = sampleThemeAtPoint(window.innerWidth * 0.25, sampleY);
-      if (leftSample) {
-        setTheme((prev) => (prev === leftSample ? prev : leftSample));
+      // Sync <body> background color to bottom viewport edge so iOS 26 Safari's
+      // Liquid Glass floating pill samples the live band instead of dark bleed
+      const bottomY = Math.max(headerHeight + 8, window.innerHeight - 6);
+      const bottomSurface =
+        sampleSurfaceAtPoint(window.innerWidth * 0.5, bottomY) ||
+        sampleSurfaceAtPoint(window.innerWidth * 0.25, bottomY);
+
+      if (bottomSurface) {
+        document.body.style.backgroundColor = bottomSurface.cssBg;
+      } else if (topSurface) {
+        document.body.style.backgroundColor = topSurface.cssBg;
       }
     };
 
@@ -139,7 +157,19 @@ export default function Navbar() {
 
   const toggleMobileMenu = () => {
     const nextState = !isMenuOpen;
-    setIsMenuOpen(nextState);
+    if (drawerTimerRef.current) clearTimeout(drawerTimerRef.current);
+
+    if (nextState) {
+      setIsDrawerRendered(true);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setIsMenuOpen(true));
+      });
+    } else {
+      setIsMenuOpen(false);
+      drawerTimerRef.current = setTimeout(() => {
+        setIsDrawerRendered(false);
+      }, 420);
+    }
 
     try {
       if (nextState) {
@@ -164,6 +194,7 @@ export default function Navbar() {
     const handleResize = () => {
       if (window.innerWidth > 833 && isMenuOpen) {
         setIsMenuOpen(false);
+        setIsDrawerRendered(false);
         document.body.classList.remove("menu-open");
         try {
           animTopCloseRef.current?.beginElement();
@@ -188,8 +219,13 @@ export default function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`apple-nav-header fixed top-0 left-0 right-0 z-50 h-14 transition-[background-color,border-color,color] duration-400 ease-out backdrop-blur-md border-b ${navBg} ${navBorder}`}
+        className="apple-nav-header fixed top-0 left-0 right-0 z-50 h-14 bg-transparent"
       >
+        {/* Decoupled glass surface inside fixed wrapper for clean Safari 26 Liquid Glass tinting */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -z-10 transition-[background-color,border-color] duration-400 ease-out backdrop-blur-md border-b ${navBg} ${navBorder}`}
+        />
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Top Left: Swayam Ruparel Logo (Crossfades smoothly between white and black) */}
           <Link
@@ -370,16 +406,21 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Fullscreen Drawer Overlay (Follows top navbar dark/light theme) */}
-      <div
-        data-nav-ignore="true"
-        className={`fixed inset-x-0 top-14 h-[calc(100dvh-56px)] z-40 backdrop-blur-2xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
-          isDark ? "bg-black/95" : "bg-white/95"
-        } ${
-          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="h-full px-8 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto overscroll-contain">
+      {/* Mobile Fullscreen Drawer Overlay (mounted only while open/animating so Safari never samples hidden bottom chrome) */}
+      {isDrawerRendered && (
+        <div
+          data-nav-ignore="true"
+          className={`fixed inset-x-0 top-14 h-[calc(100dvh-56px)] z-40 transition-opacity duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+            isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 -z-10 backdrop-blur-2xl ${
+              isDark ? "bg-black/95" : "bg-white/95"
+            }`}
+          />
+          <div className="h-full px-8 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto overscroll-contain">
           <ul className="space-y-5">
             {NAV_ITEMS.map((item, index) => {
               const delay = isMenuOpen ? `${(index + 1) * 45}ms` : "0ms";
@@ -465,8 +506,9 @@ export default function Navbar() {
             <p>Swayam Ruparel • Mumbai, India</p>
             <p className="mt-1">Computer Engineering Class of 2028</p>
           </div>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
