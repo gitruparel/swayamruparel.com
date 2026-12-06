@@ -17,7 +17,7 @@ const NAV_ITEMS: NavItem[] = [
   { name: "About", href: "/about" },
   { name: "Now", href: "/now" },
   { name: "Blog", href: "#" },
-  { name: "Projects", href: "/#experiences" },
+  { name: "Projects", href: "/#projects" },
   { name: "Download Resume", href: "/swayam_ruparel_resume_ATS.pdf", isDownload: true, isBluePill: true },
   { name: "GitHub", href: "https://github.com/gitruparel", isExternal: true, isBluePill: true },
 ];

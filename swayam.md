@@ -190,18 +190,14 @@
 
 ---
 
-## 7. Guidelines for Portfolio Construction
+## 7. Portfolio Architecture Notes (`swayamruparel.com` v2)
 
-When designing and generating the portfolio website for Swayam Ruparel:
-1. **Design Ethos**: Dark-mode primary, ultra-clean typography (e.g., Geist / Inter), subtle high-tech borders, subtle glowing accents, and crisp performance. Aim for a hybrid aesthetic: **Linear’s precision + Apple’s polish + Vercel’s developer focus**.
-2. **Project Prioritization**:
-   - *Flagship 1*: **NeuroFramework 3D-sMRI** (3D ConvNet medical AI research + interactive web workstation).
-   - *Flagship 2*: **Vault (Server 2026)** (4-node Proxmox bare-metal cloud, DevSecOps pipeline, zero-trust storage).
-   - *Flagship 3*: **NetSentinel** (Android security auditor, PCM acoustic radar, IEEE conference paper).
-   - *Flagship 4*: **TestReady.in** (Live quantitative options SaaS, XGBoost regime detection).
-   - *Flagship 5*: **Chronicle** (Tauri 2 / Rust deterministic desktop file system).
-   - *Notable & Experiments*: **FairShare** (Algorithmic fairness), **KAVACH-NSE** (Corporate disclosure engine), **F1 Strategy Simulator**, and **FACES 2026**.
-3. **Interactive Demos & Artifacts**: Embed or link live interactive elements, architecture flowcharts, GitHub repositories, and direct live URLs.
+Current live structure of the portfolio repository:
+1. **Design Ethos**: Apple-inspired alternating `#000000` dark keynote sections and `#ffffff` / `#f5f5f7` light editorial surfaces (`SF Pro Display` / `SF Pro Text`, `cubic-bezier(0.16, 1, 0.3, 1)` motion curves, Liquid Glass pills, dynamic background-luminance `Navbar`).
+2. **Home Page Sections (`/`)**: Hero + interactive particles → 3-track Tech Stack Ribbon (with modal breakdown) → **TestReady.in** flagship (`#projects`) with stochastic grid & parallax cards → **Private Cloud** showcase with bare-metal rack background → **More I've Built** Liquid Glass horizontal carousel (`NeuroFramework-AI`, `NetSentinel`, `Chronicle`, `FairShare`, `MedSync`, `F1 Strategy Simulator`) → scroll-scrubbed **Experiences** tree → centered **Let's get in touch** with light particles → `#f5f5f7` **Footer**.
+3. **Dedicated Sub-Pages**:
+   - **`/about`**: Apple Editorial Light personal page featuring Swayam's first-person bio paragraph, **Hobbies**, and **Beyond Academics** accomplishments (`src/data/about.ts`).
+   - **`/now`**: Generic, data-driven snapshot of current focus areas (`Data Centre Project`, `Student Council`, `Gujarat Trip`, `Reading`, `Anime`) (`src/data/now.ts`).
 4. **Social & Presence Links**:
-   - Primary: GitHub, LinkedIn, Email, X (Twitter)
-   - Personality / Creative / Taste: Spotify profile, Pinterest boards (can be featured in a subtle 'Now / Vibe / Beyond Code' section or footer).
+   - Primary: GitHub, LinkedIn, Email, X (Twitter), ATS Resume (`/swayam_ruparel_resume_ATS.pdf`)
+   - Personality / Creative / Taste: Spotify profile, Pinterest boards, and dedicated `/about` + `/now` pages.
