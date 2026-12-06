@@ -33,7 +33,7 @@ export default function PrivateCloudShowcase() {
     <section
       data-theme="dark"
       aria-label="Distributed Private Cloud Infrastructure Showcase"
-      className="relative w-full h-svh min-h-[640px] flex items-center justify-center bg-black text-[#f5f5f7] pt-14 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative w-full h-lvh min-h-[640px] flex items-center justify-center bg-black text-[#f5f5f7] pt-14 pb-12 lg:pb-0 px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Low-key stacked PC rack photo + randomly blinking green LEDs on left */}
       <DataCentreBackground />

@@ -87,7 +87,7 @@ export default function TestReadyShowcase() {
       ref={sectionRef}
       data-theme="light"
       aria-label="Testready.in Flagship Showcase"
-      className="relative w-full h-[calc(100svh-56px)] min-h-[580px] scroll-mt-14 flex items-center justify-center bg-white text-[#1d1d1f] px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative w-full h-[calc(100lvh-56px)] min-h-[580px] scroll-mt-14 flex items-center justify-center bg-white text-[#1d1d1f] px-4 sm:px-6 lg:px-8 pb-12 lg:pb-0 overflow-hidden"
     >
       {/* Subtle low-res straight line graphs (80% up / 20% down initially) */}
       <QuantGridBackground />

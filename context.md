@@ -44,7 +44,7 @@
   - `DataCentreBackground.tsx` aligns blinking rack LEDs directly to `/images/datacentre-bg.jpg` with top cover behind the navbar so the bar switches dark over `PrivateCloudShowcase`.
 
 - **Safari / WebKit Compatibility Rules (iPhone, iPad, MacBook)**:
-  - Use `svh`/`dvh` (`h-[calc(100svh-56px)]`, `h-svh`, `min-h-dvh`) rather than raw `vh`/`min-h-screen` so mobile Safari browser bars never clip hero sections or force false scrollbars.
+  - Use `lvh` (`h-[calc(100lvh-56px)]`, `h-lvh`) for full-bleed showcase sections (with mobile `pb-12`/`pb-16 lg:pb-0` content offset) so sections fill all the way behind iPhone Safari's translucent bottom address bar without exposing the next band, and `min-h-dvh` for page shells.
   - Keep `body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }` (`globals.css`) instead of `overflow-x: hidden`, and use `overscroll-behavior-x: contain` on `.carousel-track-padding` so horizontal swiping does not trigger Safari back/forward navigation.
   - Set `viewportFit: "cover"` (`layout.tsx`) and `env(safe-area-inset-bottom)` padding on the mobile menu drawer, stack sheet modal, and footer.
   - Guard `Navbar` `detectBackgroundTheme` with `if (window.scrollY < 0) return;` so top rubber-band overscroll bounce on `/about` or `/now` never flashes dark over the `bg-black` body.
