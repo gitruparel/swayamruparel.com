@@ -11,12 +11,13 @@ interface NavItem {
   isDownload?: boolean;
   isExternal?: boolean;
   isBluePill?: boolean;
+  isFullReload?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { name: "About", href: "/about" },
   { name: "Now", href: "/now" },
-  { name: "Blog", href: "#" },
+  { name: "Blog", href: "https://swayamruparel.com/blog", isFullReload: true },
   { name: "Projects", href: "/#projects" },
   { name: "Download Resume", href: "/swayam_ruparel_resume_ATS.pdf", isDownload: true, isBluePill: true },
   { name: "GitHub", href: "https://github.com/gitruparel", isExternal: true, isBluePill: true },
@@ -255,6 +256,18 @@ export default function Navbar() {
 
               const isActive = item.href !== "#" && pathname === item.href;
 
+              if (item.isFullReload) {
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className={`apple-nav-link transition-colors duration-300 ease-out ${navText}`}
+                  >
+                    {item.name}
+                  </a>
+                );
+              }
+
               return (
                 <Link
                   key={item.name}
@@ -406,6 +419,18 @@ export default function Navbar() {
                         </a>
                       )}
                     </div>
+                  ) : item.isFullReload ? (
+                    <a
+                      href={item.href}
+                      onClick={() => toggleMobileMenu()}
+                      className={`block text-2xl font-normal tracking-tight transition-colors ${
+                        isDark
+                          ? "text-white hover:text-zinc-300"
+                          : "text-[#1d1d1f] hover:text-[#6e6e73]"
+                      }`}
+                    >
+                      {item.name}
+                    </a>
                   ) : (
                     <Link
                       href={item.href}
