@@ -33,7 +33,7 @@ export default function Hero() {
   return (
     <section
       data-theme="dark"
-      className="relative h-[calc(100vh-56px)] max-h-[calc(100vh-56px)] min-h-[580px] flex items-center justify-center bg-black overflow-hidden px-4 sm:px-6 lg:px-8"
+      className="relative h-[calc(100svh-56px)] max-h-[calc(100svh-56px)] min-h-[580px] flex items-center justify-center bg-black overflow-hidden px-4 sm:px-6 lg:px-8"
     >
       {/* Interactive subtle particles background */}
       <ParticlesBackground />

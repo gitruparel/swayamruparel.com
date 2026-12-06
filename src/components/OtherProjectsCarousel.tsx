@@ -182,8 +182,8 @@ export default function OtherProjectsCarousel() {
                 isVisible ? "is-visible" : ""
               }`}
             >
-              {/* Rounded-Rectangular Liquid Glass Pill */}
-              <div className="group relative h-[380px] sm:h-[430px] lg:h-[460px] w-full rounded-[28px] overflow-hidden bg-white/[0.045] backdrop-blur-2xl border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:border-white/[0.26] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+              {/* Rounded-Rectangular Liquid Glass Pill (transform-gpu isolate keeps WebKit corners crisp during scale) */}
+              <div className="group relative h-[380px] sm:h-[430px] lg:h-[460px] w-full rounded-[28px] overflow-hidden transform-gpu isolate bg-white/[0.045] backdrop-blur-2xl border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:border-white/[0.26] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                 {/* Project Visual Image (falls back cleanly to frosted glass slot if image file not yet added) */}
                 {!isMissing ? (
                   <Image

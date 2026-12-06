@@ -462,7 +462,7 @@ export default function TechStackRibbon() {
           </div>
 
           {/* Scrollable Categorized Stack Grid */}
-          <div className="flex-1 overflow-y-auto px-6 sm:px-10 py-7 sm:py-8">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pt-7 sm:pt-8 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-[calc(2rem+env(safe-area-inset-bottom))]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {STACK_CATEGORIES.map((category) => (
                 <div

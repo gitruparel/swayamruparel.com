@@ -87,7 +87,7 @@ export default function TestReadyShowcase() {
       ref={sectionRef}
       data-theme="light"
       aria-label="Testready.in Flagship Showcase"
-      className="relative w-full h-[calc(100vh-56px)] min-h-[580px] scroll-mt-14 flex items-center justify-center bg-white text-[#1d1d1f] px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative w-full h-[calc(100svh-56px)] min-h-[580px] scroll-mt-14 flex items-center justify-center bg-white text-[#1d1d1f] px-4 sm:px-6 lg:px-8 overflow-hidden"
     >
       {/* Subtle low-res straight line graphs (80% up / 20% down initially) */}
       <QuantGridBackground />
@@ -97,8 +97,13 @@ export default function TestReadyShowcase() {
           Asymmetric positions, varied scales/opacities/tilts, unique X+Y speeds
           ===================================================================== */}
       <div className="hidden lg:block pointer-events-none select-none" aria-hidden="true">
-        {/* Shared SVG Gradients & Liquid Glass Filters */}
-        <svg className="absolute w-0 h-0" aria-hidden="true">
+        {/* Shared SVG Gradients (explicit 1x1 offscreen size so Safari resolves defs reliably) */}
+        <svg
+          width={1}
+          height={1}
+          className="pointer-events-none absolute -left-[9999px] -top-[9999px]"
+          aria-hidden="true"
+        >
           <defs>
             <linearGradient id="glassEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="rgba(255,255,255,0.86)" />
@@ -115,10 +120,6 @@ export default function TestReadyShowcase() {
               <stop offset="50%" stopColor="rgba(134,134,139,0.30)" />
               <stop offset="100%" stopColor="rgba(134,134,139,0.14)" />
             </linearGradient>
-            <filter id="liquidGlassHalo" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#0f172a" floodOpacity="0.12" />
-              <feDropShadow dx="0" dy="1" stdDeviation="1.5" floodColor="#64748b" floodOpacity="0.24" />
-            </filter>
           </defs>
         </svg>
 
@@ -131,8 +132,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 160 110"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <g stroke="rgba(255,255,255,0.95)" strokeWidth="6" strokeLinecap="round">
               <line x1="26" y1="24" x2="26" y2="92" />
@@ -162,8 +162,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 110 70"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <polyline
               points="10,54 38,24 62,40 96,12"
@@ -193,8 +192,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 150 92"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <rect x="8" y="50" width="16" height="34" rx="5" fill="url(#glassBlue)" stroke="rgba(255,255,255,0.96)" strokeWidth="4" />
             <rect x="34" y="32" width="16" height="52" rx="5" fill="url(#glassBlue)" stroke="rgba(255,255,255,0.96)" strokeWidth="4" />
@@ -213,8 +211,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 176 90"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <polyline
               points="10,72 44,72 68,18 108,18 132,72 166,72"
@@ -252,8 +249,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 76 76"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <line x1="22" y1="10" x2="22" y2="66" stroke="rgba(255,255,255,0.95)" strokeWidth="5.5" strokeLinecap="round" />
             <line x1="52" y1="18" x2="52" y2="62" stroke="rgba(255,255,255,0.95)" strokeWidth="5.5" strokeLinecap="round" />
@@ -271,8 +267,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 176 96"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <polyline
               points="12,78 46,54 74,66 112,28 136,42 164,12"
@@ -311,8 +306,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 96 96"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <circle
               cx="48"
@@ -349,8 +343,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 156 96"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <rect x="8" y="8" width="94" height="14" rx="7" fill="url(#glassEmerald)" stroke="rgba(255,255,255,0.96)" strokeWidth="4" />
             <rect x="8" y="30" width="132" height="14" rx="7" fill="url(#glassEmerald)" stroke="rgba(255,255,255,0.96)" strokeWidth="4" />
@@ -368,8 +361,7 @@ export default function TestReadyShowcase() {
         >
           <svg
             viewBox="0 0 166 94"
-            className="w-full h-auto overflow-visible"
-            style={{ filter: "url(#liquidGlassHalo)" }}
+            className="w-full h-auto overflow-visible drop-shadow-[0_10px_14px_rgba(15,23,42,0.12)]"
           >
             <polyline
               points="12,72 48,46 78,60 118,22 152,16"

@@ -17,6 +17,7 @@
     background-color: #000000;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
   }
 
@@ -26,8 +27,9 @@
     font-family: var(--font-sf-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -260,6 +262,8 @@ body.menu-open {
 .carousel-track-padding {
   padding-inline: var(--carousel-gutter);
   scroll-padding-inline: var(--carousel-gutter);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .no-scrollbar {

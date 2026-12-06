@@ -38,9 +38,16 @@ export default function ParticlesBackground({ theme = "dark" }: ParticlesBackgro
 
     const handleResize = () => {
       const parent = canvas.parentElement;
-      const dpr = window.devicePixelRatio || 1;
-      width = parent?.clientWidth || window.innerWidth;
-      height = parent?.clientHeight || window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextWidth = parent?.clientWidth || window.innerWidth;
+      const nextHeight = parent?.clientHeight || window.innerHeight;
+      const isUrlBarJitter =
+        particles.length > 0 &&
+        nextWidth === width &&
+        Math.abs(nextHeight - height) < 90;
+
+      width = nextWidth;
+      height = nextHeight;
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;
@@ -48,6 +55,8 @@ export default function ParticlesBackground({ theme = "dark" }: ParticlesBackgro
       canvas.style.height = `${height}px`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (isUrlBarJitter) return;
 
       // Density tuned strictly to section area
       const count = Math.floor((width * height) / 18000);

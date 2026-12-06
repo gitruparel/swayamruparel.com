@@ -72,7 +72,7 @@ export default function NowContent() {
     <section
       data-theme="light"
       aria-label="Now"
-      className="-mt-14 pt-14 w-full bg-white text-[#1d1d1f] min-h-screen"
+      className="-mt-14 pt-14 w-full bg-white text-[#1d1d1f] min-h-dvh"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-24 sm:pb-32">
         {/* Page Header: Heading first, then metadata/description */}

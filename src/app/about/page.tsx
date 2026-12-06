@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="w-full bg-white min-h-screen flex flex-col">
+    <div className="w-full bg-white min-h-dvh flex flex-col">
       <div className="flex-1">
         <AboutContent />
       </div>

@@ -98,6 +98,8 @@ export default function Navbar() {
 
     const detectBackgroundTheme = () => {
       rafId = 0;
+      // Preserve top theme during macOS/iOS Safari top rubber-band overscroll bounce
+      if (window.scrollY < 0) return;
       const headerHeight = headerRef.current?.getBoundingClientRect().height || 56;
       const sampleY = Math.round(headerHeight * 0.62); // Sample behind center-lower part of navbar
 
@@ -371,13 +373,13 @@ export default function Navbar() {
       {/* Mobile Fullscreen Drawer Overlay (Follows top navbar dark/light theme) */}
       <div
         data-nav-ignore="true"
-        className={`fixed inset-0 top-14 z-40 backdrop-blur-2xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+        className={`fixed inset-x-0 top-14 h-[calc(100dvh-56px)] z-40 backdrop-blur-2xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
           isDark ? "bg-black/95" : "bg-white/95"
         } ${
           isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
-        <div className="h-full px-8 py-10 flex flex-col justify-between overflow-y-auto">
+        <div className="h-full px-8 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] flex flex-col justify-between overflow-y-auto overscroll-contain">
           <ul className="space-y-5">
             {NAV_ITEMS.map((item, index) => {
               const delay = isMenuOpen ? `${(index + 1) * 45}ms` : "0ms";

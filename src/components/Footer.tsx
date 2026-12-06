@@ -7,7 +7,7 @@ export default function Footer() {
       data-theme="light"
       className="w-full bg-[#f5f5f7] text-[#6e6e73] border-t border-black/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-[max(2rem,env(safe-area-inset-bottom))] sm:pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         {/* Top Apple Footnote */}
         <p className="text-xs leading-relaxed text-[#86868b] pb-5 border-b border-black/[0.08]">
           More ways to connect: write directly at{" "}

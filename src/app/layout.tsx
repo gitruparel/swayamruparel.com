@@ -39,6 +39,7 @@ export const viewport: Viewport = {
   themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -48,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-black text-white antialiased min-h-screen flex flex-col selection:bg-zinc-800 selection:text-white">
+      <body className="bg-black text-white antialiased min-h-dvh flex flex-col selection:bg-zinc-800 selection:text-white">
         <Navbar />
         <main className="flex-1 pt-14">{children}</main>
       </body>
