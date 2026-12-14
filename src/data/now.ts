@@ -21,7 +21,7 @@ export const NOW_ENTRIES: NowEntry[] = [
     id: "project",
     heading: "Data Centre Project",
     description:
-      "Building out my bare-metal private cloud and home data centre — turning dedicated hardware into an isolated compute environment with Proxmox virtualization, OpenZFS storage, and WireGuard networking.",
+      "Working on Software-Defined Networking (SDN) for my data centre project — routing internet traffic over the college LAN while keeping the data centre's local IP space completely isolated so it never interferes with existing campus network infrastructure.",
   },
   {
     id: "responsibility",
@@ -44,5 +44,10 @@ export const NOW_ENTRIES: NowEntry[] = [
     id: "watching",
     heading: "Anime",
     description: "Jujutsu Kaisen.",
+  },
+  {
+    id: "listening",
+    heading: "Vibing To",
+    description: "Fred again.. — Rooftop Live (Arun’s Roof, London).",
   },
 ];

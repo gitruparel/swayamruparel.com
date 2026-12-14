@@ -119,7 +119,7 @@ export default function Hero() {
             >
               <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>
-                <strong className="text-white font-semibold">Now:</strong> Researching 3D sMRI deep learning & building quantitative systems
+                <strong className="text-white font-semibold">Now:</strong> Engineering isolated SDN routing for our bare-metal data centre
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-0.5 group-hover:text-white transition-all" />
             </Link>
